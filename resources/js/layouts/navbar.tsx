@@ -24,8 +24,8 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4">
         <div className="flex h-20 items-center justify-between">
-          {/* Logo */}
-          <div className="flex items-center">
+          {/* Logo - Desktop only */}
+          <div className="hidden md:flex items-center">
             <Link href="/" className="flex items-center">
               <img
                 src={isDarkMode ? '/assets/logo_dark_mode.jpeg' : '/assets/logo_light_mode.jpeg'}
@@ -34,6 +34,9 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
               />
             </Link>
           </div>
+          
+          {/* Mobile - Empty spacer */}
+          <div className="md:hidden flex-1"></div>
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center space-x-8">
@@ -67,6 +70,15 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
               </SheetTrigger>
               <SheetContent side="right" className="w-80 sm:w-96">
                 <SheetHeader>
+                  <div className="flex items-center justify-center mb-4">
+                    <Link href="/" className="flex items-center">
+                      <img
+                        src={isDarkMode ? '/assets/logo_dark_mode.jpeg' : '/assets/logo_light_mode.jpeg'}
+                        alt="CaloMeter Logo"
+                        className="h-16 w-auto object-contain"
+                      />
+                    </Link>
+                  </div>
                   <SheetTitle>Menu Navigasi</SheetTitle>
                   <SheetDescription>
                     Akses fitur-fitur CaloMeter dan kelola akun Anda
@@ -76,31 +88,28 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
                   <div className="flex-1 space-y-6 mt-6">
                     {/* Navigation Links */}
                     <div className="space-y-4">
-                      <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">Menu</h3>
-                      <div className="space-y-3">
+                      <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider text-center">Menu</h3>
+                      <div className="space-y-3 px-4">
                         <SheetClose asChild>
-                          <Link
-                            href="/bmi"
-                            className="flex items-center text-base font-medium hover:text-primary transition-colors py-1"
-                          >
-                            BMI Calculator
-                          </Link>
+                          <Button variant="outline" asChild className="w-full justify-center">
+                            <Link href="/bmi">
+                              BMI Calculator
+                            </Link>
+                          </Button>
                         </SheetClose>
                         <SheetClose asChild>
-                          <Link
-                            href="/calorie-intake"
-                            className="flex items-center text-base font-medium hover:text-primary transition-colors py-1"
-                          >
-                            Calorie Intake
-                          </Link>
+                          <Button variant="outline" asChild className="w-full justify-center">
+                            <Link href="/calorie-intake">
+                              Calorie Intake
+                            </Link>
+                          </Button>
                         </SheetClose>
                         <SheetClose asChild>
-                          <Link
-                            href="/daily-tracker"
-                            className="flex items-center text-base font-medium hover:text-primary transition-colors py-1"
-                          >
-                            Daily Tracker
-                          </Link>
+                          <Button variant="outline" asChild className="w-full justify-center">
+                            <Link href="/daily-tracker">
+                              Daily Tracker
+                            </Link>
+                          </Button>
                         </SheetClose>
                       </div>
                     </div>
@@ -143,20 +152,20 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
                             </div>
                           </div>
                         ) : (
-                          <div className="space-y-2">
+                          <div className="space-y-2 px-4">
                             <SheetClose asChild>
-                              <Button variant="outline" asChild className="w-full">
+                              <Button variant="outline" asChild className="w-full justify-center">
                                 <Link href="/login">Sign In</Link>
                               </Button>
                             </SheetClose>
                             <SheetClose asChild>
-                              <Button asChild className="w-full">
+                              <Button asChild className="w-full justify-center">
                                 <Link href="/register">Sign Up</Link>
                               </Button>
                             </SheetClose>
                           </div>
                         )}
-                        <div className="mt-4">
+                        <div className="mt-4 flex justify-center">
                           <ThemeToggle />
                         </div>
                       </div>
@@ -164,7 +173,7 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
 
                     {/* Theme toggle for non-auth users */}
                     {!showAuthButtons && (
-                      <div className="border-t pt-6">
+                      <div className="border-t pt-6 flex justify-center">
                         <ThemeToggle />
                       </div>
                     )}
@@ -227,29 +236,6 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
           )}
         </div>
 
-        {/* Mobile Navigation */}
-        <div className="md:hidden pb-4">
-          <div className="flex flex-col space-y-2">
-            <Link
-              href="/bmi"
-              className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2"
-            >
-              BMI Calculator
-            </Link>
-            <Link
-              href="/calorie-intake"
-              className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2"
-            >
-              Calorie Intake
-            </Link>
-            <Link
-              href="/daily-tracker"
-              className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2"
-            >
-              Daily Tracker
-            </Link>
-          </div>
-        </div>
       </div>
     </nav>
   );
