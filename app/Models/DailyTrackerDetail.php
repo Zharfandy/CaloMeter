@@ -25,6 +25,6 @@ class DailyTrackerDetail extends Model
     // table daily_tracker_detail relation to table daily_tracker
     public function dailyTracker()
     {
-        return $this->belongsTo(DailyTracker::class);
+        return $this->belongsTo(DailyTracker::class, 'tracker_id');
     }
 }
