@@ -257,7 +257,7 @@ export default function HalamanBmi({ bmiHistory = [], bmiResult }: BMIPageProps)
                 </div>
                 <div className="flex justify-between items-center p-3 rounded-lg bg-red-50 dark:bg-red-950 border border-red-200 dark:border-red-800">
                   <span className="font-medium text-red-900 dark:text-red-100">Obese</span>
-                  <span className="text-sm text-red-700 dark:text-red-300">&geq; 30.0</span>
+                  <span className="text-sm text-red-700 dark:text-red-300">&ge; 30.0</span>
                 </div>
               </div>
 
