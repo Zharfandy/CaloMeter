@@ -7,7 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import VerifikasiLayout from '@/layouts/verifikasi-layout';
 import NonVerifikasiLayout from '@/layouts/non-verifikasi-layout';
-import { useForm, usePage } from '@inertiajs/react';
+import { useForm, usePage, router } from '@inertiajs/react';
 import { FormEventHandler, useEffect } from 'react';
 import { History, Info, Trash2, Target, Activity } from 'lucide-react';
 import { showSuccess, showError, showConfirm } from '@/lib/sweetalert';
@@ -386,7 +386,7 @@ export default function HalamanCalorieIntake({ activities, calorieHistory = [], 
                             );
                             
                             if (result.isConfirmed) {
-                              window.location.href = `/calorie-intake/delete/${record.id}`;
+                              router.delete(`/calorie-intake/delete/${record.id}`);
                             }
                           }}
                         >

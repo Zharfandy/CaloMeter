@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import VerifikasiLayout from '@/layouts/verifikasi-layout';
 import NonVerifikasiLayout from '@/layouts/non-verifikasi-layout';
-import { useForm, usePage } from '@inertiajs/react';
+import { useForm, usePage, router } from '@inertiajs/react';
 import { FormEventHandler, useEffect } from 'react';
 import { Calculator, History, Info, Trash2 } from 'lucide-react';
 import { SharedData } from '@/types';
@@ -320,7 +320,7 @@ export default function HalamanBmi({ bmiHistory = [], bmiResult }: BMIPageProps)
                             );
                             
                             if (result.isConfirmed) {
-                              window.location.href = `/bmi/delete/${record.id}`;
+                              router.delete(`/bmi/delete/${record.id}`);
                             }
                           }}
                         >
