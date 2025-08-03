@@ -6,6 +6,7 @@ import { Link, usePage } from '@inertiajs/react';
 import { User, LogOut, Menu } from 'lucide-react';
 import { SharedData } from '@/types';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { useTheme } from '@/components/theme-provider';
 
 interface NavbarProps {
   showAuthButtons?: boolean;
@@ -14,37 +15,42 @@ interface NavbarProps {
 export default function Navbar({ showAuthButtons = true }: NavbarProps) {
   const { auth } = usePage<SharedData>().props;
   const user = auth?.user;
+  const { theme } = useTheme();
+
+  // Determine if we're in dark mode
+  const isDarkMode = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4">
-        <div className="flex h-16 items-center justify-between">
+        <div className="flex h-20 items-center justify-between">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
-            <Link href="/" className="flex items-center space-x-2">
-              <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-sm">CM</span>
-              </div>
-              <span className="font-bold text-xl text-foreground">CaloMeter</span>
+          <div className="flex items-center">
+            <Link href="/" className="flex items-center">
+              <img
+                src={isDarkMode ? '/assets/logo_dark_mode.jpeg' : '/assets/logo_light_mode.jpeg'}
+                alt="CaloMeter Logo"
+                className="h-20 w-auto object-contain"
+              />
             </Link>
           </div>
 
           {/* Navigation Links */}
           <div className="hidden md:flex items-center space-x-8">
-            <Link 
-              href="/bmi" 
+            <Link
+              href="/bmi"
               className="text-muted-foreground hover:text-foreground transition-colors font-medium"
             >
               BMI Calculator
             </Link>
-            <Link 
-              href="/calorie-intake" 
+            <Link
+              href="/calorie-intake"
               className="text-muted-foreground hover:text-foreground transition-colors font-medium"
             >
               Calorie Intake
             </Link>
-            <Link 
-              href="/daily-tracker" 
+            <Link
+              href="/daily-tracker"
               className="text-muted-foreground hover:text-foreground transition-colors font-medium"
             >
               Daily Tracker
@@ -73,24 +79,24 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
                       <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">Menu</h3>
                       <div className="space-y-3">
                         <SheetClose asChild>
-                          <Link 
-                            href="/bmi" 
+                          <Link
+                            href="/bmi"
                             className="flex items-center text-base font-medium hover:text-primary transition-colors py-1"
                           >
                             BMI Calculator
                           </Link>
                         </SheetClose>
                         <SheetClose asChild>
-                          <Link 
-                            href="/calorie-intake" 
+                          <Link
+                            href="/calorie-intake"
                             className="flex items-center text-base font-medium hover:text-primary transition-colors py-1"
                           >
                             Calorie Intake
                           </Link>
                         </SheetClose>
                         <SheetClose asChild>
-                          <Link 
-                            href="/daily-tracker" 
+                          <Link
+                            href="/daily-tracker"
                             className="flex items-center text-base font-medium hover:text-primary transition-colors py-1"
                           >
                             Daily Tracker
@@ -98,7 +104,7 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
                         </SheetClose>
                       </div>
                     </div>
-                    
+
                     {/* Auth Section */}
                     {showAuthButtons && (
                       <div className="border-t pt-6">
@@ -155,7 +161,7 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
                         </div>
                       </div>
                     )}
-                    
+
                     {/* Theme toggle for non-auth users */}
                     {!showAuthButtons && (
                       <div className="border-t pt-6">
@@ -224,20 +230,20 @@ export default function Navbar({ showAuthButtons = true }: NavbarProps) {
         {/* Mobile Navigation */}
         <div className="md:hidden pb-4">
           <div className="flex flex-col space-y-2">
-            <Link 
-              href="/bmi" 
+            <Link
+              href="/bmi"
               className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2"
             >
               BMI Calculator
             </Link>
-            <Link 
-              href="/calorie-intake" 
+            <Link
+              href="/calorie-intake"
               className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2"
             >
               Calorie Intake
             </Link>
-            <Link 
-              href="/daily-tracker" 
+            <Link
+              href="/daily-tracker"
               className="text-muted-foreground hover:text-foreground transition-colors font-medium py-2"
             >
               Daily Tracker
